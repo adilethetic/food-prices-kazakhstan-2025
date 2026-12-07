@@ -1,0 +1,18 @@
+﻿step,problem,action,count
+combine,52 separate Excel files with cities as columns,"read the average-price sheet of every file, converted to long format (melt) and concatenated",52
+combine,"the average-price table is on a different sheet in different files (sheet '4' or '5'); sheet '4' in most files is a price INDEX (~100), not prices in tenge",found the sheet by its title 'Средние цены' (average prices) instead of a fixed sheet number,50
+cities,"footnote markers in city names ('Атырау1)', 'Тараз1)')",removed with a regular expression,95
+cities,the national average is stored as one of the 'cities',renamed to 'Kazakhstan (average)' and marked with the is_national_avg flag,988
+cities,city names in Russian,translated to English with a mapping dictionary,21
+products,footnote markers in product names ('Рожки (весовые) 3)'),removed,2835
+products,"unit of measure inside the product name (', литр', ', десяток')",moved to the unit column; default is kg (as stated in the table header),4368
+products,rows that are not one of the 19 products (e.g. a total row),removed,0
+products,"product names in Russian, long official names",translated to short English names with a mapping dictionary,19
+prices,"missing values written as symbols in different ways: '…', '...', '..', '…2)', '...1)'","replaced with NaN, reason stored in missing_reason",778
+prices,empty cells in the table,kept as NaN with reason 'empty cell',2
+prices,unrecognized price values,"kept as NaN, checked manually",0
+checks,"duplicates (week, product, city)",removed duplicates,0
+checks,tables are not published exactly every 7 days (holidays),kept the actual dates; when merging with exchange rates we use a 7-day window before the table date,5
+checks,sharp weekly price jumps (>25%),"not removed (may be real), flagged with is_jump and checked separately",4
+exchange rates,"no rate on some days (weekends, holidays, download errors)",filled with the last known rate (forward fill),2
+merge,"exchange rates are daily, prices are weekly",computed the average rate over the 7 days before each table date and joined by date,52
